@@ -1,0 +1,29 @@
+---
+import Prose from "@/components/markdown/Prose.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+
+interface Props {
+  title: string;
+  description: string;
+  image?: string | undefined;
+}
+
+const SITE_TITLE = import.meta.env.SITE_TITLE;
+const SITE_DESCRIPTION = import.meta.env.SITE_DESCRIPTION;
+
+const { title, description, image } = Astro.props;
+---
+
+<BaseLayout title={title ?? SITE_TITLE} description={description ?? SITE_DESCRIPTION} image={image}>
+  <nav>
+    <li>
+      <a href="/">Item 1</a>
+    </li>
+    <li>
+      <a href="/">Item 2</a>
+    </li>
+  </nav>
+  <Prose>
+    <slot />
+  </Prose>
+</BaseLayout>

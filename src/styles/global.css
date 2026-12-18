@@ -1,0 +1,46 @@
+@import "tailwindcss";
+@import "@fontsource/cardo";
+@plugin '@tailwindcss/typography';
+
+@theme {
+  --font-cardo: "Cardo", serif;
+}
+
+@layer base {
+  code {
+    font-variant-ligatures: none;
+  }
+}
+
+@layer components {
+  .small-caps {
+    font-variant-caps: all-small-caps;
+  }
+  .mst {
+    @variant motion-safe {
+      transition-property:
+        color,
+        background-color,
+        border-color,
+        text-decoration-color,
+        fill,
+        stroke,
+        --tw-gradient-from,
+        --tw-gradient-via,
+        --tw-gradient-to,
+        opacity,
+        box-shadow,
+        transform,
+        translate,
+        scale,
+        rotate,
+        filter,
+        -webkit-backdrop-filter,
+        backdrop-filter;
+      transition-timing-function: var(
+        --default-transition-timing-function
+      ); /* cubic-bezier(0.4, 0, 0.2, 1) */
+      transition-duration: 100ms;
+    }
+  }
+}

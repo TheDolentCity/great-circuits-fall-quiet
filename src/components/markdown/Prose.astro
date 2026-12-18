@@ -1,0 +1,26 @@
+---
+import { CssBuilder } from "@/utilities/css-builder";
+const { class: className } = Astro.props;
+---
+
+<div
+  class={new CssBuilder()
+    .add("mx-auto")
+    .add("prose lg:prose-lg")
+    .add("prose-headings:font-garamond prose-headings:font-normal prose-headings:text-taupe-800")
+    .add("prose-h1:tracking-tight")
+    .add("prose-h4:mb-0")
+    .add("prose-hr:border-taupe-400 dark:prose-hr:border-taupe-800")
+    .add("prose-a:font-normal prose-a:text-blue-400 prose-a:visited:text-blue-400")
+    .add("prose-p:leading-normal prose-p:text-taupe-600 dark:prose-p:text-taupe-400")
+    .add("prose-li:leading-normal prose-li:my-1 prose-li:text-taupe-600 dark:prose-li:text-taupe-400 prose-li:marker:text-taupe-600 dark:prose-li:marker:text-taupe-400")
+    .add("prose-thead:border-b-2 prose-thead:border-b-taupe-600 dark:prose-thead:border-b-taupe-400")
+    .add("prose-th:font-inter prose-th:font-semibold")
+    .add("odd:prose-tr:border-0 prose-tr:border-b prose-tr:border-b-taupe-400 dark:prose-tr:border-b-taupe-600")
+    .add("prose-code:whitespace-nowrap")
+    .add("prose-pre:whitespace-pre-wrap prose-pre:prose-code:whitespace-pre-wrap")
+    .add("prose-pre:font-mono prose-pre:tracking-tight prose-pre:leading-[1.3rem] prose-pre:[font-variant-ligatures:none]")
+    .build()}
+>
+  <slot />
+</div>
