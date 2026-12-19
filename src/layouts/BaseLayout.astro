@@ -1,6 +1,13 @@
 ---
 import "@/styles/global.css";
 import BaseHead from "@/components/app/BaseHead.astro";
+import Header from "@/components/app/Header.astro";
+import HeaderButton from "@/components/app/HeaderButton.svelte";
+import HeaderButtons from "@/components/app/HeaderButtons.astro";
+import HeaderLink from "@/components/app/HeaderLink.astro";
+import HeaderLinks from "@/components/app/HeaderLinks.astro";
+import BookBookmark from "@lucide/svelte/icons/book-bookmark";
+import { Search } from "@lucide/svelte";
 
 interface Props {
   title: string;
@@ -14,12 +21,28 @@ const SITE_DESCRIPTION = import.meta.env.SITE_DESCRIPTION;
 const { title, description, image } = Astro.props;
 ---
 
-<html lang="en" data-theme="dark" class="dark">
+<html lang="en">
   <head>
     <BaseHead title={title ?? SITE_TITLE} description={description ?? SITE_DESCRIPTION} image={image} />
   </head>
-  <body class="overflow-y-scroll font-cardo text-sm md:text-base bg-taupe-400 text-taupe-950">
-    <main class="w-full min-h-svh px-12">
+  <body class="relative overflow-y-scroll font-body text-sm md:text-base bg-base-300 text-base-700">
+    <Header>
+      <HeaderLinks slot="links">
+        <HeaderLink href="/rules/overview">Rules</HeaderLink>
+        <HeaderLink href="/character-creator">Characters</HeaderLink>
+        <HeaderLink href="/character-creator">Characters</HeaderLink>
+        <HeaderLink href="/world/overview">World</HeaderLink>
+      </HeaderLinks>
+      <HeaderButtons slot="buttons">
+        <HeaderButton client:load title="Search website">
+          <Search size={20} />
+        </HeaderButton>
+        <HeaderButton client:load title="Quick reference sheet">
+          <BookBookmark size={20} />
+        </HeaderButton>
+      </HeaderButtons>
+    </Header>
+    <main class="w-full min-h-[calc(100svh-3rem)] px-12 pb-12">
       <slot />
     </main>
   </body>

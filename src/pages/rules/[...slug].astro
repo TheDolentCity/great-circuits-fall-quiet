@@ -1,0 +1,25 @@
+---
+import RulesLayout from "@/layouts/RulesLayout.astro";
+import { getCollection, render, type CollectionEntry } from "astro:content";
+
+// Define the props from the collection entry definition
+type Props = CollectionEntry<"rules">;
+
+// Generate a new path for every collection entry
+export async function getStaticPaths() {
+  const rules = await getCollection("rules");
+  return rules.map((rule) => ({
+    params: { slug: rule.id },
+    props: rule,
+  }));
+}
+
+// Get the rule data and render its content
+const rule = Astro.props;
+const { Content, remarkPluginFrontmatter } = await render(rule);
+---
+
+<RulesLayout {...rule.data}>
+  <h1>{rule.data.title}</h1>
+  <Content />
+</RulesLayout>

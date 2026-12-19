@@ -1,7 +1,27 @@
 ---
-import RulesLayout from "@/layouts/RulesLayout.astro";
+import Prose from "@/components/markdown/Prose.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+
+const SITE_TITLE = import.meta.env.SITE_TITLE;
+const SITE_DESCRIPTION = import.meta.env.SITE_DESCRIPTION;
 ---
 
-<RulesLayout>
-  <h1>Great Circuits Fall Quiet</h1>
-</RulesLayout>
+<BaseLayout title={SITE_TITLE} description={SITE_DESCRIPTION}>
+  <Prose class="pt-12">
+    <h1 class="text-center pb-8">
+      <div class="text-7xl tracking-tight pb-2">Great Circuits</div>
+      <div class="text-8xl tracking-tight">Fall Quiet</div>
+    </h1>
+    <section class="text-center">
+      <p>Let me tell you a story.</p>
+      <p>It is a story of resilience, futility, and shame.</p>
+      <p>It is a story where the Sun curdles and the Ocean mutates into a red waste.</p>
+      <p>It is a story of a doomed people and the tales they tell each other of a more beautiful world.</p>
+      <hr />
+      <p>Except that’s not quite right. Not exactly.</p>
+      <p>You see, the story isn’t over. There’s quite a bit left for you to write.</p>
+      <p>Just remember, everything dies eventually.</p>
+      <p>Share your last candle with someone special.</p>
+    </section>
+  </Prose>
+</BaseLayout>
