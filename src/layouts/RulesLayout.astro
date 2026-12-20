@@ -11,19 +11,74 @@ interface Props {
 const SITE_TITLE = import.meta.env.SITE_TITLE;
 const SITE_DESCRIPTION = import.meta.env.SITE_DESCRIPTION;
 
+const navigation = [
+  {
+    section: "Core Rules",
+    items: [
+      {
+        href: "/rules/overview",
+        title: "Overview",
+      },
+      {
+        href: "/rules/violence",
+        title: "Violence",
+      },
+    ],
+  },
+  {
+    section: "Journeys",
+    items: [
+      {
+        href: "/rules/journeys/procedure",
+        title: "Procedure",
+      },
+      {
+        href: "/rules/journeys/resources",
+        title: "Resources",
+      },
+      {
+        href: "/rules/journeys/events",
+        title: "Events",
+      },
+      {
+        href: "/rules/journeys/seasons",
+        title: "Seasons",
+      },
+      {
+        href: "/rules/journeys/incursions",
+        title: "Incursions",
+      },
+    ],
+  },
+];
+
 const { title, description, image } = Astro.props;
 ---
 
 <BaseLayout title={title ?? SITE_TITLE} description={description ?? SITE_DESCRIPTION} image={image}>
-  <nav>
-    <li>
-      <a href="/rules/overview">Overview</a>
-    </li>
-    <li>
-      <a href="/rules/violence">Violence</a>
-    </li>
-  </nav>
-  <Prose>
-    <slot />
-  </Prose>
+  <div class="grid grid-cols-1 gap-16 lg:grid-cols-[1fr_minmax(0,65ch)_1fr]">
+    <aside class="min-h-[calc(100svh-3rem)] lg:justify-self-end border-r border-base-500">
+      <nav class="sticky top-24 min-w-48 mt-12">
+        {navigation.map((n) => (
+          <>
+            <h3 class="py-2 border-b border-base-500 font-heading text-sm uppercase text-accent-700">{n.section}</h3>
+            <div class="pt-2 pb-8 list-none">
+              {n.items.map((i) => (
+                <li>
+                  <a href={i.href}>{i.title}</a>
+                </li>
+              ))}
+            </div>
+          </>
+        ))}
+      </nav>
+    </aside>
+    <article class="min-w-0 pt-12">
+      <Prose>
+        <slot />
+      </Prose>
+    </article>
+    <!-- Right Column Spacer (Keeps the center track symmetrical on desktop) -->
+    <div class="hidden lg:block" aria-hidden="true"></div>
+  </div>
 </BaseLayout>

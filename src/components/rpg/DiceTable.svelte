@@ -1,0 +1,76 @@
+<script lang="ts">
+  import Dices from "@lucide/svelte/icons/dices";
+
+  interface DiceTableRow {
+    result: number;
+    description: string;
+  }
+  interface Props {
+    title: string;
+    description?: string | undefined;
+    data: Array<DiceTableRow>;
+  }
+
+  let { title, description, data }: Props = $props();
+  let rolled: DiceTableRow | null = $state(null);
+
+  function roll() {
+    const randomIndex = Math.floor(Math.random() * data.length);
+    rolled = data[randomIndex];
+  }
+</script>
+
+<div
+  class="not-prose my-8 text-sm font-normal rounded hover:text-base-700 hover:bg-base-400/25 mst"
+>
+  <table class="w-full">
+    <thead class="border-b border-base-500">
+      <!-- Height of 1 pixel to force browser to calculate child height properly -->
+      <tr class="h-px">
+        <th class="">
+          <button
+            onclick={roll}
+            type="button"
+            title="Roll on this table"
+            class="flex w-full h-full p-2 justify-center items-end cursor-pointer"
+          >
+            <Dices size={20} class="block" />
+          </button>
+        </th>
+        <th class="">
+          <button
+            onclick={roll}
+            type="button"
+            title="Roll on this table"
+            class="w-full py-2 pl-2 text-left cursor-pointer"
+          >
+            <span class="font-heading text-lg font-normal text-accent-700">
+              {title}
+            </span>
+            {#if description}
+              <p class="font-normal italic">{description}</p>
+            {/if}
+          </button>
+        </th>
+      </tr>
+    </thead>
+    <tbody class="">
+      {#each data as row}
+        <tr
+          class={[
+            "mst",
+            rolled?.result === row.result &&
+              "group text-accent-100 bg-accent-700",
+          ]}
+        >
+          <td
+            class="p-2 text-center border-r border-base-500 group-[.bg-accent-700]:border-accent-400"
+          >
+            {row.result}
+          </td>
+          <td class="py-2 pl-2">{row.description}</td>
+        </tr>
+      {/each}
+    </tbody>
+  </table>
+</div>

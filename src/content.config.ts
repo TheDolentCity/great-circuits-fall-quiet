@@ -13,5 +13,18 @@ const rules = defineCollection({
     }),
 });
 
+const journeys = defineCollection({
+  loader: glob({
+    base: "./src/collections/journeys",
+    pattern: "**/*.{md,mdx}",
+  }),
+  schema: () =>
+    z.object({
+      title: z.string(),
+      description: z.string(),
+      updated: z.coerce.date().optional(), // Transform string to Date object
+    }),
+});
+
 // Export a single `collections` object to register your collection(s)
-export const collections = { rules };
+export const collections = { rules, journeys };

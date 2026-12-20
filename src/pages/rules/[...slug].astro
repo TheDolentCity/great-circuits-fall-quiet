@@ -16,7 +16,7 @@ export async function getStaticPaths() {
 
 // Get the rule data and render its content
 const rule = Astro.props;
-const { Content, remarkPluginFrontmatter } = await render(rule);
+const { Content } = await render(rule);
 ---
 
 <RulesLayout {...rule.data}>

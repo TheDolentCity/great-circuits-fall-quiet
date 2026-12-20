@@ -8,17 +8,13 @@
   }
 
   let { children, onClick, title }: Props = $props();
-
-  function handleClick(event: MouseEvent) {
-    onClick?.(event);
-  }
 </script>
 
 <button
   type="button"
-  onclick={handleClick}
-  {title}
+  onclick={(e) => onClick?.(e)}
   class="flex size-12 items-center justify-center border-l border-base-500 text-accent-800 hover:text-accent-100 hover:bg-accent-700 mst cursor-pointer"
+  {title}
 >
   {@render children()}
 </button>

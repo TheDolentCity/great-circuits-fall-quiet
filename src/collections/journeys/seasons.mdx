@@ -1,0 +1,59 @@
+---
+title: Seasons
+description: TODO
+---
+
+import DiceTable from "@/components/rpg/DiceTable.svelte";
+
+The year begins with the foul smell of the Gravewind, followed by the storms of Thunderwatch, then the calm of Grunfelding, before the icy death of Longfrost.
+
+{/* <DiceTable client:load
+  title="Gravewind"
+  description="A season of magic, malevolence, and harvest. Foul-smelling winds bluster across the land. Wheresoever the Gravewind travels, undead and daimons appear."
+  data={[
+    { result: "1", description: "TODO" },
+    { result: "2", description: "TODO" },
+    { result: "3", description: "TODO" },
+    { result: "4", description: "TODO" },
+    { result: "5", description: "TODO" },
+    { result: "6", description: "TODO" },
+  ]} /> */}
+
+## Thunderwatch
+
+A season punctuated by heavy rains, hot winds, and deadly storms. Only the most desperate would attempt long treks from shelter this season.
+
+<DiceTable client:load
+  title="Weather"
+  data={[
+    { result: "1", description: "Anath Winds — Fiercely dry. Evaporate most water sources." },
+    { result: "2", description: "Embergusts — Burning hot and erratic. Small fires left in their wake." },
+    { result: "3", description: "Nightclouds — Dense rain clouds. The world is entirely dark." },
+    { result: "4", description: "Deluge — Heavy rain threatens to flood the entire region." },
+    { result: "5", description: "Sandblaze — All-encompassing cloud of burning hot sand." },
+    { result: "6", description: "Circuitstorm — Bolts of lightning. Starts fires, destroys buildings." },
+  ]} />
+
+<DiceTable client:load
+  title="Grunfelding"
+  description="A season of growth and safety. Travel is easiest during this season, but most villages tend to their meager fields instead so that they survive the Longfrost."
+  data={[
+    { result: "1", description: "TODO" },
+    { result: "2", description: "TODO" },
+    { result: "3", description: "TODO" },
+    { result: "4", description: "TODO" },
+    { result: "5", description: "TODO" },
+    { result: "6", description: "TODO" },
+  ]} />
+
+<DiceTable client:load
+  title="Longfrost"
+  description="A season of freezing temperatures and thick snow. However, its long nights and infrequent storms make it a somewhat opportune time for travel."
+  data={[
+    { result: "1", description: "TODO" },
+    { result: "2", description: "TODO" },
+    { result: "3", description: "TODO" },
+    { result: "4", description: "TODO" },
+    { result: "5", description: "TODO" },
+    { result: "6", description: "TODO" },
+  ]} />

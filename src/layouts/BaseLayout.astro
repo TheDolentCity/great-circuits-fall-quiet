@@ -25,11 +25,10 @@ const { title, description, image } = Astro.props;
   <head>
     <BaseHead title={title ?? SITE_TITLE} description={description ?? SITE_DESCRIPTION} image={image} />
   </head>
-  <body class="relative overflow-y-scroll font-body text-sm md:text-base bg-base-300 text-base-700">
+  <body class="relative overflow-y-scroll font-body text-sm md:text-base bg-base-300 text-base-600">
     <Header>
       <HeaderLinks slot="links">
         <HeaderLink href="/rules/overview">Rules</HeaderLink>
-        <HeaderLink href="/character-creator">Characters</HeaderLink>
         <HeaderLink href="/character-creator">Characters</HeaderLink>
         <HeaderLink href="/world/overview">World</HeaderLink>
       </HeaderLinks>
@@ -42,7 +41,7 @@ const { title, description, image } = Astro.props;
         </HeaderButton>
       </HeaderButtons>
     </Header>
-    <main class="w-full min-h-[calc(100svh-3rem)] px-12 pb-12">
+    <main class="w-full min-h-[calc(100svh-3rem)] px-12">
       <slot />
     </main>
   </body>
