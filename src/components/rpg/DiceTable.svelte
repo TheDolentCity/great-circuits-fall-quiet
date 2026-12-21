@@ -20,14 +20,14 @@
   }
 </script>
 
-<div
-  class="not-prose my-8 text-sm font-normal rounded hover:text-base-700 hover:bg-base-400/25 mst"
->
+<div class="not-prose my-8 text-sm font-normal rounded">
   <table class="w-full">
     <thead class="border-b border-base-500">
       <!-- Height of 1 pixel to force browser to calculate child height properly -->
-      <tr class="h-px">
-        <th class="">
+      <tr class="group h-px rounded">
+        <th
+          class="rounded-tl group-hover:text-base-700 group-hover:bg-base-400/25 mst"
+        >
           <button
             onclick={roll}
             type="button"
@@ -37,7 +37,9 @@
             <Dices size={20} class="block" />
           </button>
         </th>
-        <th class="">
+        <th
+          class="rounded-tr group-hover:text-base-700 group-hover:bg-base-400/25 mst"
+        >
           <button
             onclick={roll}
             type="button"
