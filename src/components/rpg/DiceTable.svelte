@@ -3,7 +3,7 @@
   import Dices from "@lucide/svelte/icons/dices";
 
   interface DiceTableRow {
-    result: number;
+    results: Array<number>;
     description: string;
     link?: string | undefined;
   }
@@ -15,6 +15,13 @@
 
   let { title, description, data }: Props = $props();
   let rolled: DiceTableRow | null = $state(null);
+  let rows: Map<number, DiceTableRow> = $derived(
+    new Map(
+      data.flatMap((row) =>
+        row.results.map((result) => [result, row] as const),
+      ),
+    ),
+  );
   const id = $derived(
     title
       .toLowerCase()
@@ -23,9 +30,15 @@
   );
 
   function roll() {
-    const randomIndex = Math.floor(Math.random() * data.length);
-    rolled = data[randomIndex];
-    if (rolled.link) {
+    const maxRoll = Math.max(...rows.keys().toArray());
+    const randomIndex = Math.floor(Math.random() * maxRoll) + 1;
+    rolled = rows.has(randomIndex) ? (rows.get(randomIndex) ?? null) : null;
+    if (!rolled) {
+      console.warn(
+        `Failed to compute roll for index: ${randomIndex}. There is an issue with this table.`,
+      );
+    }
+    if (rolled?.link) {
       navigate(rolled.link);
     }
   }
@@ -72,14 +85,16 @@
         <tr
           class={[
             "mst",
-            rolled?.result === row.result &&
+            rolled?.results === row.results &&
               "group text-accent-100 bg-accent-700",
           ]}
         >
           <td
-            class="w-11 p-2 text-center border-r border-base-500 group-[.bg-accent-700]:border-accent-400"
+            class="w-11 p-2 text-center tabular-nums border-r border-base-500 group-[.bg-accent-700]:border-accent-400"
           >
-            {row.result}
+            {row.results.length > 1
+              ? `${row.results[0]}-${row.results.at(-1)}`
+              : row.results[0]}
           </td>
           <td class="py-2 pl-2">{row.description}</td>
         </tr>
