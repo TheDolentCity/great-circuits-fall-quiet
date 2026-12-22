@@ -3,7 +3,7 @@ import sitemap from "@astrojs/sitemap";
 import svelte from "@astrojs/svelte";
 import vercel from "@astrojs/vercel";
 import tailwindcss from "@tailwindcss/vite";
-import { defineConfig } from "astro/config";
+import { defineConfig, fontProviders } from "astro/config";
 
 export default defineConfig({
   site: "https://greatcircuitsfallquiet.com",
@@ -11,6 +11,27 @@ export default defineConfig({
   adapter: vercel({
     imageService: true,
   }),
+  fonts: [
+    {
+      provider: fontProviders.local(),
+      name: "Neco",
+      cssVariable: "--font-neco",
+      options: {
+        variants: [
+          {
+            src: ["./src/assets/fonts/Neco-Variable.woff2"],
+            weight: "normal",
+            style: "normal",
+          },
+          {
+            src: ["./src/assets/fonts/Neco-VariableItalic.woff2"],
+            weight: "normal",
+            style: "italic",
+          },
+        ],
+      },
+    },
+  ],
   integrations: [sitemap(), mdx(), svelte()],
   markdown: {
     shikiConfig: {

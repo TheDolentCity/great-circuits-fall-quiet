@@ -1,9 +1,11 @@
 <script lang="ts">
+  import { navigate } from "astro:transitions/client";
   import Dices from "@lucide/svelte/icons/dices";
 
   interface DiceTableRow {
     result: number;
     description: string;
+    link?: string | undefined;
   }
   interface Props {
     title: string;
@@ -13,10 +15,19 @@
 
   let { title, description, data }: Props = $props();
   let rolled: DiceTableRow | null = $state(null);
+  const id = $derived(
+    title
+      .toLowerCase()
+      .trim()
+      .replace(/[\s_-]+/g, "-"),
+  );
 
   function roll() {
     const randomIndex = Math.floor(Math.random() * data.length);
     rolled = data[randomIndex];
+    if (rolled.link) {
+      navigate(rolled.link);
+    }
   }
 </script>
 
@@ -32,7 +43,7 @@
             onclick={roll}
             type="button"
             title="Roll on this table"
-            class="flex w-full h-full p-2 justify-center items-end cursor-pointer"
+            class="flex w-11 h-full p-2 justify-center items-end cursor-pointer"
           >
             <Dices size={20} class="block" />
           </button>
@@ -46,9 +57,9 @@
             title="Roll on this table"
             class="w-full py-2 pl-2 text-left cursor-pointer"
           >
-            <span class="font-heading text-lg font-normal text-accent-700">
+            <h3 {id} class="font-heading text-lg font-normal text-accent-700">
               {title}
-            </span>
+            </h3>
             {#if description}
               <p class="font-normal italic">{description}</p>
             {/if}
@@ -66,7 +77,7 @@
           ]}
         >
           <td
-            class="p-2 text-center border-r border-base-500 group-[.bg-accent-700]:border-accent-400"
+            class="w-11 p-2 text-center border-r border-base-500 group-[.bg-accent-700]:border-accent-400"
           >
             {row.result}
           </td>

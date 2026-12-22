@@ -15,12 +15,15 @@ const { class: className } = Astro.props;
     .add("prose-a:font-normal prose-a:text-accent-600 prose-a:visited:text-accent-700")
     .add("prose-p:leading-normal")
     .add("prose-li:leading-normal prose-li:my-1 prose-li:marker:text-base-600")
+    .add("prose-table:lining-nums prose-table:tabular-nums")
     .add("prose-thead:border-b prose-thead:border-base-500")
-    .add("prose-th:[font-variant-caps:all-small-caps] prose-th:font-semibold")
+    .add("prose-th:p-2 prose-th:font-heading prose-th:text-lg prose-th:font-normal prose-th:text-accent-700 prose-th:not-last:border-r prose-th:border-base-500")
     .add("odd:prose-tr:border-0 prose-tr:border-b prose-tr:border-b-base-800")
+    .add("prose-td:text-sm prose-td:p-2 prose-td:not-last:border-r prose-td:border-base-500")
     .add("prose-code:whitespace-nowrap")
     .add("prose-pre:whitespace-pre-wrap prose-pre:prose-code:whitespace-pre-wrap")
     .add("prose-pre:font-mono prose-pre:tracking-tight prose-pre:leading-[1.3rem] prose-pre:[font-variant-ligatures:none]")
+    .add("prose-strong:font-medium prose-strong:[font-variant-caps:all-small-caps] prose-strong:tracking-wider prose-strong:text-accent-700")
     .add(className)
     .build()}
 >
