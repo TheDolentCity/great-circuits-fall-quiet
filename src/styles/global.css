@@ -1,11 +1,12 @@
 @import "tailwindcss";
 @import "@fontsource/cardo";
 @import "@fontsource/faculty-glyphic";
-@plugin '@tailwindcss/typography';
+@plugin "@tailwindcss/typography";
 
 @theme {
   --font-body: "Neco", "Cardo", serif;
   --font-heading: "Faculty Glyphic", serif;
+  --font-dice: var(--font-polymath);
 
   --color-base-50: var(--color-stone-50);
   --color-base-100: var(--color-stone-100);

@@ -4,81 +4,18 @@ description: TODO
 ---
 
 import DiceTable from "@/components/rpg/DiceTable.svelte";
+import {
+  journeys_events_character,
+  journeys_events_region,
+  journeys_events_wilderness,
+  journeys_events_weather,
+  journeys_events_creature,
+  journeys_events_violence,
+} from "@/tables";
 
-<DiceTable
-  client:load
-  title="Character"
-  data={[
-    { results: [1], description: "TODO" },
-    { results: [2], description: "TODO" },
-    { results: [3], description: "TODO" },
-    { results: [4], description: "TODO" },
-    { results: [5], description: "TODO" },
-    { results: [6], description: "TODO" },
-  ]}
-/>
-
-<DiceTable
-  client:load
-  title="Region"
-  data={[
-    { results: [1], description: "TODO" },
-    { results: [2], description: "TODO" },
-    { results: [3], description: "TODO" },
-    { results: [4], description: "TODO" },
-    { results: [5], description: "TODO" },
-    { results: [6], description: "TODO" },
-  ]}
-/>
-
-<DiceTable
-  client:load
-  title="Wilderness"
-  data={[
-    { results: [1], description: "TODO" },
-    { results: [2], description: "TODO" },
-    { results: [3], description: "TODO" },
-    { results: [4], description: "TODO" },
-    { results: [5], description: "TODO" },
-    { results: [6], description: "TODO" },
-  ]}
-/>
-
-<DiceTable
-  client:load
-  title="Weather"
-  data={[
-    { results: [1], description: "TODO" },
-    { results: [2], description: "TODO" },
-    { results: [3], description: "TODO" },
-    { results: [4], description: "TODO" },
-    { results: [5], description: "TODO" },
-    { results: [6], description: "TODO" },
-  ]}
-/>
-
-<DiceTable
-  client:load
-  title="Creature"
-  data={[
-    { results: [1], description: "TODO" },
-    { results: [2], description: "TODO" },
-    { results: [3], description: "TODO" },
-    { results: [4], description: "TODO" },
-    { results: [5], description: "TODO" },
-    { results: [6], description: "TODO" },
-  ]}
-/>
-
-<DiceTable
-  client:load
-  title="Violence"
-  data={[
-    { results: [1], description: "TODO" },
-    { results: [2], description: "TODO" },
-    { results: [3], description: "TODO" },
-    { results: [4], description: "TODO" },
-    { results: [5], description: "TODO" },
-    { results: [6], description: "TODO" },
-  ]}
-/>
+<DiceTable client:load title="Character" data={journeys_events_character} />
+<DiceTable client:load title="Region" data={journeys_events_region} />
+<DiceTable client:load title="Wilderness" data={journeys_events_wilderness} />
+<DiceTable client:load title="Weather" data={journeys_events_weather} />
+<DiceTable client:load title="Creature" data={journeys_events_creature} />
+<DiceTable client:load title="Violence" data={journeys_events_violence} />

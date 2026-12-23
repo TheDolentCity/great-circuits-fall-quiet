@@ -59,14 +59,16 @@ const path = Astro.url.pathname;
 <BaseLayout title={title ?? SITE_TITLE} description={description ?? SITE_DESCRIPTION} image={image}>
   <div class="grid grid-cols-1 gap-16 lg:grid-cols-[1fr_minmax(0,65ch)_1fr]">
     <aside class="min-h-[calc(100svh-3rem)] lg:justify-self-end border-r border-base-500">
-      <nav class="sticky top-24 min-w-48 mt-12">
+      <nav class="sticky top-12 min-w-48 mt-12">
         {navigation.map((n) => (
           <>
             <h3 class="py-2 border-b border-base-500 font-heading text-sm uppercase text-accent-700">{n.section}</h3>
             <div class="pt-2 pb-8 list-none">
               {n.items.map((i) => (
                 <li>
-                  <a href={i.href} class={i.href == Astro.url.pathname ? "relative text-base-950 before:content-['*'] before:absolute before:-left-3 before:top-0.5" : ""}>{i.title}</a>
+                  <a href={i.href} class={i.href == Astro.url.pathname ? "relative text-base-950 before:content-['•'] before:absolute before:-left-3 before:-top-0.5" : ""}>
+                    {i.title}
+                  </a>
                 </li>
               ))}
             </div>

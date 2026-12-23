@@ -2,7 +2,7 @@
   import { navigate } from "astro:transitions/client";
   import Dices from "@lucide/svelte/icons/dices";
 
-  interface DiceTableRow {
+  export interface DiceTableRow {
     results: Array<number>;
     description: string;
     link?: string | undefined;
@@ -56,7 +56,7 @@
             onclick={roll}
             type="button"
             title="Roll on this table"
-            class="flex w-11 h-full p-2 justify-center items-end cursor-pointer"
+            class="flex w-full h-full p-2 justify-center items-end cursor-pointer"
           >
             <Dices size={20} class="block" />
           </button>

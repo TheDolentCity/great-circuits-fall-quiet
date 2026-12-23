@@ -6,8 +6,7 @@ import HeaderButton from "@/components/app/HeaderButton.svelte";
 import HeaderButtons from "@/components/app/HeaderButtons.astro";
 import HeaderLink from "@/components/app/HeaderLink.astro";
 import HeaderLinks from "@/components/app/HeaderLinks.astro";
-import BookBookmark from "@lucide/svelte/icons/book-bookmark";
-import { Search } from "@lucide/svelte";
+import { BookText, Contact, GamepadDirectional, ScrollText, Search } from "@lucide/svelte";
 
 interface Props {
   title: string;
@@ -25,23 +24,32 @@ const { title, description, image } = Astro.props;
   <head>
     <BaseHead title={title ?? SITE_TITLE} description={description ?? SITE_DESCRIPTION} image={image} />
   </head>
-  <body class="relative overflow-y-scroll font-body text-sm md:text-base bg-base-300 text-base-600">
+  <body class="font-body max-h-full text-sm md:text-base bg-base-300 text-base-600 overflow-hidden">
     <Header>
       <HeaderLinks slot="links">
-        <HeaderLink href="/rules/overview">Rules</HeaderLink>
-        <HeaderLink href="/character-creator">Characters</HeaderLink>
-        <HeaderLink href="/world/overview">World</HeaderLink>
+        <HeaderLink href="/rules/overview">
+          <BookText size={20} /> Rules
+        </HeaderLink>
+        <HeaderLink href="/character-creator">
+          <Contact size={20} /> Characters
+        </HeaderLink>
+        <HeaderLink href="/world/overview">
+          <ScrollText size={20} /> World
+        </HeaderLink>
+        <HeaderLink href="/play">
+          <GamepadDirectional size={20} /> Play
+        </HeaderLink>
       </HeaderLinks>
       <HeaderButtons slot="buttons">
         <HeaderButton client:load title="Search website">
           <Search size={20} />
         </HeaderButton>
-        <HeaderButton client:load title="Quick reference sheet">
+        <!-- <HeaderButton client:load title="Quick reference sheet">
           <BookBookmark size={20} />
-        </HeaderButton>
+        </HeaderButton> -->
       </HeaderButtons>
     </Header>
-    <main class="w-full min-h-[calc(100svh-3rem)] px-12">
+    <main class="w-full h-[calc(100svh-3rem)] px-12 overflow-y-scroll overscroll-none">
       <slot />
     </main>
   </body>

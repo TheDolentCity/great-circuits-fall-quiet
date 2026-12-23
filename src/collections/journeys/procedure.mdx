@@ -4,67 +4,21 @@ description: TODO
 ---
 
 import DiceTable from "@/components/rpg/DiceTable.svelte";
+import { journeys_events } from "@/tables";
 
 Before characters begin a journey, the GM must determine the current season and the region the characters are located. When the journey begins, the GM rolls a journey die to determine events that happen along the way. Use the guidance below to choose a die.
 
-|     |                                                                                              |
-| --- | -------------------------------------------------------------------------------------------- |
-| d4  | Use this die when traveling along roads or known pathways through the wilderness.            |
-| d6  | Use this die when traveling off the main roads or through a hostile region of Aarden.        |
-| d8  | Use this die when traveling during a hostile season or dense wilderness.                     |
-| d10 | Use this die when traveling through locations where encounters with creatures are common.    |
-| d12 | Use this die when traveling through treacherous locations or regions with violent creatures. |
-| d20 | Use this die when traveling through remote locations where no one has traveled for years.    |
+|                                                           |                                                                                              |
+| --------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| <span class="font-dice text-2xl bg-accent-300">d4</span>  | Use this die when traveling along roads or known pathways through the wilderness.            |
+| <span class="font-dice text-2xl bg-accent-300">d6</span>  | Use this die when traveling off the main roads or through a hostile region of Aarden.        |
+| <span class="font-dice text-2xl bg-accent-300">d8</span>  | Use this die when traveling during a hostile season or dense wilderness.                     |
+| <span class="font-dice text-2xl bg-accent-300">d10</span> | Use this die when traveling through locations where encounters with creatures are common.    |
+| <span class="font-dice text-2xl bg-accent-300">d12</span> | Use this die when traveling through treacherous locations or regions with violent creatures. |
+| <span class="font-dice text-2xl bg-accent-300">d20</span> | Use this die when traveling through remote locations where no one has traveled for years.    |
 
 ### Rolling Events
 
 Higher journey dies are more dangerous and higher rolls result in encounter types that impede travel more and more. The journey roll determines the encounter type, then you navigate to that table and roll the die to determine the event.
 
-| Roll  | Event                                                    |
-| ----- | -------------------------------------------------------- |
-| 1-2   | [Character](./events#character)                          |
-| 3-4   | [Region](./events#region)                                |
-| 5-6   | [Wilderness](./events#wilderness)                        |
-| 7-8   | [Weather](./events#weather)                              |
-| 9-10  | [Creature](./events#creature)                            |
-| 11-12 | [Violence](./events#violence)                            |
-| 13-14 | [Incursion](./incursion)                                 |
-| 15-20 | [Incursion](./incursion) + [Violence](./events#violence) |
-
-{/* <DiceTable
-  client:load
-  title="Event"
-  data={[
-    { result: "1-2", description: "Character", link: "./events#character" },
-    { result: "3-4", description: "Region", link: "./events#region" },
-    { result: "5-6", description: "Wilderness", link: "./events#wilderness" },
-    { result: "7-8", description: "Weather", link: "./events#weather" },
-    { result: "9-10", description: "Creature", link: "./events#creature" },
-    { result: "11-12", description: "Violence", link: "./events#violence" },
-    { result: "13-14", description: "Incursion", link: "./incursions" },
-    {
-      result: "15-20",
-      description: "Incursion + Violence",
-      link: "./incursions",
-    },
-  ]}
-/> */}
-
-<DiceTable
-  client:load
-  title="Event"
-  data={[
-    { results: [1, 2], description: "Character", link: "./events#character" },
-    { results: [3, 4], description: "Region", link: "./events#region" },
-    { results: [5, 6], description: "Wilderness", link: "./events#wilderness" },
-    { results: [7, 8], description: "Weather", link: "./events#weather" },
-    { results: [9, 10], description: "Creature", link: "./events#creature" },
-    { results: [11, 12], description: "Violence", link: "./events#violence" },
-    { results: [13, 14], description: "Incursion", link: "./incursions" },
-    {
-      results: [15, 16, 17, 18, 19, 20],
-      description: "Incursion + Violence",
-      link: "./incursions",
-    },
-  ]}
-/>
+<DiceTable client:load title="Event" data={journeys_events} />

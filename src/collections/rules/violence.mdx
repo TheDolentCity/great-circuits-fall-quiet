@@ -3,6 +3,18 @@ title: Violence
 description: A procedure for adjudicating violent situations, most suitable for two attackers with melee weapons.
 ---
 
+import DiceTable from "@/components/rpg/DiceTable.svelte";
+import {
+  violence_clash,
+  violence_engagement,
+  violence_target,
+  violence_strike_arm,
+  violence_strike_leg,
+  violence_strike_torso,
+  violence_strike_head,
+  violence_severity,
+} from "@/tables";
+
 Always remember:
 
 - Armor saves lives.
@@ -14,21 +26,13 @@ Always remember:
 
 If you need an initiative system or are unsure how to resolve violence between two individuals who wish to attack each other, declare one attacker 1 and the other attacker 2 and roll a d6. Reroll the d6 after a round of violent acts.
 
-| d6  | Clash                                                   |
-| --- | ------------------------------------------------------- |
-| 1   | Attacker 1 performs an act of violence                  |
-| 2-5 | Attacker 1 and 2 perform a simultaneous act of violence |
-| 6   | Attacker 2 performs an act of violence                  |
+<DiceTable client:load title="Clash" data={violence_clash} />
 
 ## Engagement
 
 If you are unsure how far apart two individuals are relative to each other at the start of a clash, roll a d6. Reroll the d6 for each clash. Do not use this for ranged attacks, those are always at range. This is to determine how close two attackers with melee weapons are.
 
-| d6  | Engagement                                                         |
-| --- | ------------------------------------------------------------------ |
-| 1   | Grapple: A close distance, for small weapons and fists.            |
-| 2-5 | Melee: A normal distance for most melee weapons.                   |
-| 6   | Disengaged: A far distance, where most melee weapons cannot reach. |
+<DiceTable client:load title="Engagement" data={violence_engagement} />
 
 ## Acts of Violence
 
@@ -68,60 +72,17 @@ Describe the visual act of violence and the blow that leads to the rolled wound.
 
 ## Violent Tables
 
-| d6  | Target      |
-| --- | ----------- |
-| 1   | Arm — Left  |
-| 2   | Arm — Right |
-| 3   | Leg — Left  |
-| 4   | Leg — Right |
-| 5   | Torso       |
-| 6   | Head        |
-
-<div class="grid grid-cols-2 md:grid-cols-4 gap-4 -mt-4!">
-
-| d6  | Arm      |
-| --- | -------- |
-| 1   | Finger   |
-| 2   | Thumb    |
-| 3   | Hand     |
-| 4   | Wrist    |
-| 5   | Elbow    |
-| 6   | Shoulder |
-
-| d6  | Leg   |
-| --- | ----- |
-| 1   | Toe   |
-| 2   | Foot  |
-| 3   | Ankle |
-| 4   | Shin  |
-| 5   | Thigh |
-| 6   | Knee  |
-
-| d6  | Torso    |
-| --- | -------- |
-| 1   | Clavicle |
-| 2   | Abdomen  |
-| 3   | Groin    |
-| 4   | Pelvis   |
-| 5   | Back     |
-| 6   | Chest    |
-
-| d6  | Head  |
-| --- | ----- |
-| 1   | Mouth |
-| 2   | Nose  |
-| 3   | Ear   |
-| 4   | Eye   |
-| 5   | Neck  |
-| 6   | Skull |
-
+<div class="grid grid-cols-2 gap-4 -mt-4!">
+  <DiceTable client:load title="Target" data={violence_target} />
+  <DiceTable client:load title="Severity" data={violence_severity} />
 </div>
 
-| d6  | Severity  |
-| --- | --------- |
-| 1-3 | Weakened  |
-| 4-5 | Broken    |
-| 6   | Destroyed |
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4 -mt-4!">
+  <DiceTable client:load title="Arm" data={violence_strike_arm} />
+  <DiceTable client:load title="Leg" data={violence_strike_leg} />
+  <DiceTable client:load title="Torso" data={violence_strike_torso} />
+  <DiceTable client:load title="Head" data={violence_strike_head} />
+</div>
 
 ## Severity Types
 

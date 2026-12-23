@@ -16,23 +16,39 @@ export default defineConfig({
       provider: fontProviders.local(),
       name: "Neco",
       cssVariable: "--font-neco",
+      fallbacks: ["serif"],
       options: {
         variants: [
           {
             src: ["./src/assets/fonts/Neco-Variable.woff2"],
-            weight: "normal",
+            weight: "300 400 500 600 700",
             style: "normal",
           },
           {
             src: ["./src/assets/fonts/Neco-VariableItalic.woff2"],
-            weight: "normal",
+            weight: "300 400 500 600 700",
             style: "italic",
           },
         ],
       },
     },
+    {
+      provider: fontProviders.local(),
+      name: "Polymath",
+      cssVariable: "--font-polymath",
+      fallbacks: ["sans-serif"],
+      options: {
+        variants: [
+          {
+            src: ["./src/assets/fonts/Polymath-Bold.otf"],
+            weight: "normal",
+            style: "normal",
+          },
+        ],
+      },
+    },
   ],
-  integrations: [sitemap(), mdx(), svelte()],
+  integrations: [sitemap(), svelte(), mdx()],
   markdown: {
     shikiConfig: {
       theme: "monokai",
